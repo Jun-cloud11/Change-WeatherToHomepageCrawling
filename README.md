@@ -40,7 +40,7 @@
 ├── .env.example            # 환경변수 템플릿
 ├── requirements.txt        # Python 의존성 목록
 └── LICENSE.md              # Apache-2.0 라이선스
-'''
+```
 ---
 
 ## 실행 방법
@@ -64,7 +64,7 @@ Copy-Item .env.example .env
 
 # 5. 실행
 python -m src.main
-'''
+```
 
 ### 2. GitHub Actions 자동 실행 설정
 1. 이 저장소를 **Fork**한 뒤, 상단 `Settings` → `Secrets and variables` → `Actions` 메뉴로 이동합니다.
