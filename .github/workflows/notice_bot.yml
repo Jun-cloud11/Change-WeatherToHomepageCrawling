@@ -2,7 +2,7 @@ name: Hanbat Notice Bot
 
 on:
   schedule:
-    # 매시 0분, 30분마다 자동 실행
+    # 매시 정각 1시간마다 자동 실행
     - cron: "0 * * * *"
   # 수동 실행
   workflow_dispatch:
