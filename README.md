@@ -40,16 +40,17 @@
 ├── .env.example            # 환경변수 템플릿
 ├── requirements.txt        # Python 의존성 목록
 └── LICENSE.md              # Apache-2.0 라이선스
-
+'''
 ---
 
 ## 실행 방법
 
 ### 1. 로컬 환경 실행 (Windows PowerShell 기준)
+
 ```powershell
 # 1. 저장소 클론 및 폴더 이동
-git clone https://github.com/Jun-cloud11/Change-WeatherToHomepageCrawling.git
-cd 저장소이름
+git clone [https://github.com/Jun-cloud11/Change-WeatherToHomepageCrawling.git](https://github.com/Jun-cloud11/Change-WeatherToHomepageCrawling.git)
+cd Change-WeatherToHomepageCrawling
 
 # 2. 가상환경 생성 및 활성화
 python -m venv .venv
@@ -59,7 +60,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # 4. 환경변수 설정 (.env.example을 복사해 .env 생성 후 디스코드 웹훅 URL 입력)
-copy .env.example .env
+Copy-Item .env.example .env
 
 # 5. 실행
 python -m src.main
