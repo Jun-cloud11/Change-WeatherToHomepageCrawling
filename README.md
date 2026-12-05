@@ -47,7 +47,7 @@
 
 ### 1. 로컬 환경 실행 (Windows PowerShell 기준)
 
-```powershell
+```text
 # 1. 저장소 클론 및 폴더 이동
 git clone [https://github.com/Jun-cloud11/Change-WeatherToHomepageCrawling.git](https://github.com/Jun-cloud11/Change-WeatherToHomepageCrawling.git)
 cd Change-WeatherToHomepageCrawling
@@ -64,7 +64,7 @@ Copy-Item .env.example .env
 
 # 5. 실행
 python -m src.main
-```
+'''
 
 ### 2. GitHub Actions 자동 실행 설정
 1. 이 저장소를 **Fork**한 뒤, 상단 `Settings` → `Secrets and variables` → `Actions` 메뉴로 이동합니다.
