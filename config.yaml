@@ -1,3 +1,9 @@
+boards:
+  - name: 일반공지
+    url: https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01
+  - name: 학사공지
+    url: https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000042/list.do
+
 keywords:
   - 장학
   - 수강신청
@@ -6,4 +12,4 @@ keywords:
   - 창업
   - 특강
   - Unit
-  - 휴학
+  - 휴학  

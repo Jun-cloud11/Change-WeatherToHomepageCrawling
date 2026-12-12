@@ -53,3 +53,17 @@ def send_discord_notifications(
             time.sleep(1)
 
     return sent_count
+
+def build_discord_embed(notice: Dict[str, str]) -> Dict:
+    return {
+        "title": notice.get("title", "제목 없음"),
+        "url": notice.get("url", ""),
+        "color": 0x1E88E5,
+        "fields": [
+            {"name": "게시판", "value": str(notice.get("board", "공지사항")), "inline": True},
+            {"name": "게시글 번호", "value": str(notice.get("no", "-")), "inline": True},
+            {"name": "작성자", "value": str(notice.get("author", "-")), "inline": True},
+            {"name": "등록일", "value": str(notice.get("date", "-")), "inline": True},
+        ],
+        "footer": {"text": "국립한밭대학교 공지사항 알리미"},
+    }

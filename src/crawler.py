@@ -3,7 +3,7 @@ from typing import Dict, List
 import requests
 from bs4 import BeautifulSoup
 
-LIST_URL = "https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01"
+DEFAULT_BOARD_URL = "https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01"
 DEFAULT_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -20,7 +20,11 @@ def extract_post_id(onclick_text: str | None) -> str | None:
     return match.group(1) if match else None
 
 
-def fetch_notices(url: str = LIST_URL, timeout: int = 10) -> List[Dict[str, str]]:
+def fetch_notices(
+    url: str = DEFAULT_BOARD_URL,
+    board_name: str = "일반공지",
+    timeout: int = 10,
+) -> List[Dict[str, str]]:
     response = requests.get(url, headers=DEFAULT_HEADERS, timeout=timeout)
     response.raise_for_status()
     response.encoding = response.apparent_encoding or "utf-8"
@@ -35,7 +39,6 @@ def fetch_notices(url: str = LIST_URL, timeout: int = 10) -> List[Dict[str, str]
             continue
 
         post_no = cols[0]
-        # 상단 고정 공지(아이콘/공지 등)를 제외하고 숫자 번호가 있는 일반 글만 수집
         if not post_no.isdigit():
             continue
 
@@ -44,13 +47,14 @@ def fetch_notices(url: str = LIST_URL, timeout: int = 10) -> List[Dict[str, str]
             continue
 
         title = link_tag.get_text(" ", strip=True)
-        post_id = extract_post_id(link_tag.get("onclick"))
+        raw_id = extract_post_id(link_tag.get("onclick")) or post_no
         author = cols[2]
         reg_date = cols[4]
 
         notices.append(
             {
-                "id": post_id or post_no,
+                "id": f"{board_name}:{raw_id}",
+                "board": board_name,
                 "no": post_no,
                 "title": title,
                 "author": author,
@@ -60,10 +64,3 @@ def fetch_notices(url: str = LIST_URL, timeout: int = 10) -> List[Dict[str, str]
         )
 
     return notices
-
-
-if __name__ == "__main__":
-    items = fetch_notices()
-    print(f"수집된 일반 공지 수: {len(items)}")
-    for item in items[:5]:
-        print(item)

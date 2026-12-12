@@ -1,15 +1,49 @@
-from src.crawler import fetch_notices
+from pathlib import Path
+from typing import Dict, List
+import yaml
+
+from src.crawler import DEFAULT_BOARD_URL, fetch_notices
 from src.filter import filter_by_keywords, load_keywords
 from src.notifier import send_discord_notifications
 from src.storage import filter_unseen_notices, load_seen_ids, save_seen_ids
 
+DEFAULT_CONFIG_PATH = Path("config.yaml")
+
+
+def load_boards(config_path: Path = DEFAULT_CONFIG_PATH) -> List[Dict[str, str]]:
+    if not config_path.exists():
+        return [{"name": "일반공지", "url": DEFAULT_BOARD_URL}]
+
+    with config_path.open("r", encoding="utf-8") as file:
+        data = yaml.safe_load(file) or {}
+
+    boards = data.get("boards") or []
+    valid_boards: List[Dict[str, str]] = []
+    for board in boards:
+        if isinstance(board, dict) and board.get("url"):
+            valid_boards.append(
+                {
+                    "name": str(board.get("name") or "공지사항").strip(),
+                    "url": str(board["url"]).strip(),
+                }
+            )
+
+    return valid_boards or [{"name": "일반공지", "url": DEFAULT_BOARD_URL}]
+
 
 def run() -> None:
     seen_ids = load_seen_ids()
-    notices = fetch_notices()
-    print(f"[1] 수집된 일반 공지: {len(notices)}건")
+    boards = load_boards()
 
-    fresh_notices = filter_unseen_notices(notices, seen_ids)
+    all_notices: List[Dict[str, str]] = []
+    for board in boards:
+        board_notices = fetch_notices(url=board["url"], board_name=board["name"])
+        print(f" - [{board['name']}] 수집된 일반 공지: {len(board_notices)}건")
+        all_notices.extend(board_notices)
+
+    print(f"[1] 전체 수집된 일반 공지: {len(all_notices)}건")
+
+    fresh_notices = filter_unseen_notices(all_notices, seen_ids)
     print(f"[2] 신규 공지(중복 제외): {len(fresh_notices)}건")
 
     if not fresh_notices:
